@@ -27,8 +27,7 @@ public class Main {
         p1.joinEvent(e1);
         p2.joinEvent(e1);
         p4.joinEvent(e1);   // места закончились
-        System.out.println("Free places in Hackathon: " + e1.getFreePlaces());
-        System.out.println();
+        System.out.println("Free places in Hackathon
 
         //сравнение объектов
         System.out.println("p1 equals p2? " + p1.equals(p2));
