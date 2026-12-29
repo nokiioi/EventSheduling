@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Event {
     private String title;
     private String date;
@@ -12,11 +14,10 @@ public class Event {
         this.title = title;
         this.date = date;
         this.location = location;
-        this.capacity = capacity;
+        setCapacity(capacity);
         this.registered = 0;
     }
 
-    //запись участника, true если место есть
     public boolean register() {
         if (registered < capacity) {
             registered++;
@@ -25,14 +26,16 @@ public class Event {
         return false;
     }
 
-    //сколько свободных мест
     public int getFreePlaces() {
         return capacity - registered;
     }
 
-    //сравнение у какого ивента вместимость больше
     public boolean isBiggerThan(Event other) {
         return this.capacity > other.capacity;
+    }
+
+    public String getDescription() {
+        return "Event '" + title + "' on " + date + " at " + location;
     }
 
     public String getTitle() { return title; }
@@ -45,7 +48,13 @@ public class Event {
     public void setLocation(String location) { this.location = location; }
 
     public int getCapacity() { return capacity; }
-    public void setCapacity(int capacity) { this.capacity = capacity; }
+
+    public void setCapacity(int capacity) {
+        if (capacity < 0) {
+            throw new IllegalArgumentException("Capacity cannot be negative");
+        }
+        this.capacity = capacity;
+    }
 
     public int getRegistered() { return registered; }
     public void setRegistered(int registered) { this.registered = registered; }
@@ -54,5 +63,20 @@ public class Event {
     public String toString() {
         return "Event{title='" + title + "', date='" + date + "', location='" + location
                 + "', capacity=" + capacity + ", registered=" + registered + "}";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Event other = (Event) o;
+        return Objects.equals(title, other.title)
+                && Objects.equals(date, other.date)
+                && Objects.equals(location, other.location);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(title, date, location);
     }
 }

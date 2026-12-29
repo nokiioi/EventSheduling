@@ -1,35 +1,36 @@
 import java.util.ArrayList;
+import java.util.Objects;
 
-public class Organizer {
-    private String name;
+public class Organizer extends Person {
     private String phone;
     private ArrayList<Event> events;
 
     public Organizer() {
+        super();
         this.events = new ArrayList<>();
     }
 
-    public Organizer(String name, String phone) {
-        this.name = name;
+    public Organizer(String name, String email, String phone) {
+        super(name, email);
         this.phone = phone;
         this.events = new ArrayList<>();
     }
 
-    //добавить ивент
+    @Override
+    public String getRole() {
+        return "Organizer";
+    }
+
     public void addEvent(Event event) {
         events.add(event);
     }
 
-    //показать все ивенты организатора
     public void showEvents() {
-        System.out.println("Events of " + name + ":");
+        System.out.println("Events of " + getName() + ":");
         for (Event e : events) {
-            System.out.println("  " + e);
+            System.out.println("  " + e.getDescription());
         }
     }
-
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
 
     public String getPhone() { return phone; }
     public void setPhone(String phone) { this.phone = phone; }
@@ -39,7 +40,19 @@ public class Organizer {
 
     @Override
     public String toString() {
-        return "Organizer{name='" + name + "', phone='" + phone
-                + "', events=" + events.size() + "}";
+        return "Organizer{name='" + getName() + "', email='" + getEmail()
+                + "', phone='" + phone + "', events=" + events.size() + "}";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!super.equals(o)) return false;
+        Organizer other = (Organizer) o;
+        return Objects.equals(phone, other.phone);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getEmail(), phone);
     }
 }

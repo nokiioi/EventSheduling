@@ -1,51 +1,47 @@
-public class Participant {
-    private String name;
-    private String email;
+import java.util.Objects;
+
+public class Participant extends Person {
     private int age;
 
     public Participant() {
+        super();
     }
 
     public Participant(String name, String email, int age) {
-        this.name = name;
-        this.email = email;
+        super(name, email);
         this.age = age;
     }
 
-    //записаться на ивент
-    public void joinEvent(Event event) {
-        if (event.register()) {
-            System.out.println(name + " registered for " + event.getTitle());
-        } else {
-            System.out.println(name + " could not register: " + event.getTitle() + " is full");
-        }
+    @Override
+    public String getRole() {
+        return "Participant";
     }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public void joinEvent(Event event) {
+        if (event.register()) {
+            System.out.println(getName() + " registered for " + event.getTitle());
+        } else {
+            System.out.println(getName() + " could not register: " + event.getTitle() + " is full");
+        }
+    }
 
     public int getAge() { return age; }
     public void setAge(int age) { this.age = age; }
 
     @Override
     public String toString() {
-        return "Participant{name='" + name + "', email='" + email + "', age=" + age + "}";
+        return "Participant{name='" + getName() + "', email='" + getEmail() + "', age=" + age + "}";
     }
 
-    //2 участника считаются одним человеком, если совпадает email
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Participant)) return false;
+        if (!super.equals(o)) return false;
         Participant other = (Participant) o;
-        return email.equals(other.email);
+        return age == other.age;
     }
 
     @Override
     public int hashCode() {
-        return email.hashCode();
+        return Objects.hash(getEmail(), age);
     }
 }
